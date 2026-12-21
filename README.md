@@ -55,6 +55,22 @@ Kết quả nằm ở `deployments/sepolia/FoodPrintHashRegistry.json` (chain ID
 - Writer gọi `confirmHash(recordId, dataHash)` để xác nhận bản ghi. Mỗi ID chỉ ghi được một lần. Giao dịch thành công phát event `HashConfirmed`.
 - Bất kỳ ai có thể gọi `getHash(recordId)`. Contract trả lỗi `RecordNotFound` khi ID chưa được xác nhận. Hash và ID trên blockchain có thể được đọc công khai.
 
+## Kho bản chụp mã hoá (`FoodPrintSnapshotVault`)
+
+Contract phụ, tuỳ chọn: giữ bản chụp đã mã hoá của các bản ghi đã có hash trên `FoodPrintHashRegistry`, để backend khôi phục giá trị gốc khi bản lưu trong DB cũng bị sửa (`be/specs/blockchain-sealed-snapshot`). Registry không đổi.
+
+```bash
+npm run deploy:vault:local     # sau deploy:local; đọc địa chỉ registry cùng mạng
+npm run deploy:vault:sepolia
+```
+
+Kết quả nằm ở `deployments/<network>/FoodPrintSnapshotVault.json` (có thêm trường `registry`).
+
+- Owner và writer quản lý giống registry (`setWriter`).
+- Writer gọi `seal(recordId, blob)`. Contract chỉ nhận khi `recordId` đã có hash trên registry; mỗi ID niêm phong một lần; blob từ 1 đến 24 576 byte.
+- Blob nằm trong event `SnapshotSealed(recordId, blob)`. `sealedBlock(recordId)` cho biết khối chứa event, 0 khi chưa niêm phong.
+- Blob trên chain là công khai: backend chỉ gửi bản đã mã hoá.
+
 ## Tích hợp Backend Node.js
 
 Trong backend, chạy `npm install ethers@6` và sao chép file JSON từ đúng mạng sang đường dẫn mà service đọc. Ví dụ CommonJS dưới đây đặt JSON cạnh file service. Cấu hình `BLOCKCHAIN_RPC_URL` và `BLOCKCHAIN_WRITER_PRIVATE_KEY` qua môi trường backend. Trên local có thể dùng key của tài khoản test mà Hardhat node in ra. Trên Sepolia, cấp quyền cho ví backend riêng bằng tài khoản owner.
