@@ -12,7 +12,9 @@
     "test": "hardhat test",
     "node": "hardhat node",
     "deploy:local": "hardhat run --network localhost scripts/deploy.ts",
-    "deploy:sepolia": "hardhat run --network sepolia scripts/deploy.ts"
+    "deploy:sepolia": "hardhat run --network sepolia scripts/deploy.ts",
+    "deploy:vault:local": "hardhat run --network localhost scripts/deploy-vault.ts",
+    "deploy:vault:sepolia": "hardhat run --network sepolia scripts/deploy-vault.ts"
   },
   "devDependencies": {
     "@nomicfoundation/hardhat-ethers": "^4.0.0",
