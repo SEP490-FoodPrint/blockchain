@@ -1,0 +1,227 @@
+{
+  "contractName": "FoodPrintSnapshotVault",
+  "chainId": 11155111,
+  "address": "0x7987dE3274A68434A204B660322e0186c6fcCe1d",
+  "registry": "0xF2641698bDF4687B60c80ffB7d7a9E3a7Abb1802",
+  "abi": [
+    {
+      "type": "constructor",
+      "stateMutability": "undefined",
+      "payable": false,
+      "inputs": [
+        {
+          "type": "address",
+          "name": "registry_"
+        }
+      ]
+    },
+    {
+      "type": "error",
+      "name": "AlreadySealed",
+      "inputs": [
+        {
+          "type": "bytes32",
+          "name": "recordId"
+        }
+      ]
+    },
+    {
+      "type": "error",
+      "name": "EmptySnapshot",
+      "inputs": []
+    },
+    {
+      "type": "error",
+      "name": "InvalidRecordId",
+      "inputs": []
+    },
+    {
+      "type": "error",
+      "name": "InvalidRegistry",
+      "inputs": []
+    },
+    {
+      "type": "error",
+      "name": "InvalidWriter",
+      "inputs": []
+    },
+    {
+      "type": "error",
+      "name": "NotOwner",
+      "inputs": []
+    },
+    {
+      "type": "error",
+      "name": "NotWriter",
+      "inputs": []
+    },
+    {
+      "type": "error",
+      "name": "RecordNotAnchored",
+      "inputs": [
+        {
+          "type": "bytes32",
+          "name": "recordId"
+        }
+      ]
+    },
+    {
+      "type": "error",
+      "name": "SnapshotTooLarge",
+      "inputs": [
+        {
+          "type": "uint256",
+          "name": "length"
+        }
+      ]
+    },
+    {
+      "type": "event",
+      "anonymous": false,
+      "name": "SnapshotSealed",
+      "inputs": [
+        {
+          "type": "bytes32",
+          "name": "recordId",
+          "indexed": true
+        },
+        {
+          "type": "bytes",
+          "name": "blob",
+          "indexed": false
+        }
+      ]
+    },
+    {
+      "type": "event",
+      "anonymous": false,
+      "name": "WriterUpdated",
+      "inputs": [
+        {
+          "type": "address",
+          "name": "writer",
+          "indexed": true
+        },
+        {
+          "type": "bool",
+          "name": "allowed",
+          "indexed": false
+        }
+      ]
+    },
+    {
+      "type": "function",
+      "name": "MAX_BLOB_LENGTH",
+      "constant": true,
+      "stateMutability": "view",
+      "payable": false,
+      "inputs": [],
+      "outputs": [
+        {
+          "type": "uint256",
+          "name": ""
+        }
+      ]
+    },
+    {
+      "type": "function",
+      "name": "owner",
+      "constant": true,
+      "stateMutability": "view",
+      "payable": false,
+      "inputs": [],
+      "outputs": [
+        {
+          "type": "address",
+          "name": ""
+        }
+      ]
+    },
+    {
+      "type": "function",
+      "name": "registry",
+      "constant": true,
+      "stateMutability": "view",
+      "payable": false,
+      "inputs": [],
+      "outputs": [
+        {
+          "type": "address",
+          "name": ""
+        }
+      ]
+    },
+    {
+      "type": "function",
+      "name": "seal",
+      "constant": false,
+      "payable": false,
+      "inputs": [
+        {
+          "type": "bytes32",
+          "name": "recordId"
+        },
+        {
+          "type": "bytes",
+          "name": "blob"
+        }
+      ],
+      "outputs": []
+    },
+    {
+      "type": "function",
+      "name": "sealedBlock",
+      "constant": true,
+      "stateMutability": "view",
+      "payable": false,
+      "inputs": [
+        {
+          "type": "bytes32",
+          "name": ""
+        }
+      ],
+      "outputs": [
+        {
+          "type": "uint256",
+          "name": ""
+        }
+      ]
+    },
+    {
+      "type": "function",
+      "name": "setWriter",
+      "constant": false,
+      "payable": false,
+      "inputs": [
+        {
+          "type": "address",
+          "name": "writer"
+        },
+        {
+          "type": "bool",
+          "name": "allowed"
+        }
+      ],
+      "outputs": []
+    },
+    {
+      "type": "function",
+      "name": "writers",
+      "constant": true,
+      "stateMutability": "view",
+      "payable": false,
+      "inputs": [
+        {
+          "type": "address",
+          "name": ""
+        }
+      ],
+      "outputs": [
+        {
+          "type": "bool",
+          "name": ""
+        }
+      ]
+    }
+  ]
+}
