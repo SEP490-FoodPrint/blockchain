@@ -1,0 +1,183 @@
+{
+  "contractName": "FoodPrintHashRegistry",
+  "chainId": 11155111,
+  "address": "0xF2641698bDF4687B60c80ffB7d7a9E3a7Abb1802",
+  "abi": [
+    {
+      "type": "constructor",
+      "stateMutability": "undefined",
+      "payable": false,
+      "inputs": []
+    },
+    {
+      "type": "error",
+      "name": "AlreadyConfirmed",
+      "inputs": [
+        {
+          "type": "bytes32",
+          "name": "recordId"
+        }
+      ]
+    },
+    {
+      "type": "error",
+      "name": "InvalidHash",
+      "inputs": []
+    },
+    {
+      "type": "error",
+      "name": "InvalidRecordId",
+      "inputs": []
+    },
+    {
+      "type": "error",
+      "name": "InvalidWriter",
+      "inputs": []
+    },
+    {
+      "type": "error",
+      "name": "NotOwner",
+      "inputs": []
+    },
+    {
+      "type": "error",
+      "name": "NotWriter",
+      "inputs": []
+    },
+    {
+      "type": "error",
+      "name": "RecordNotFound",
+      "inputs": [
+        {
+          "type": "bytes32",
+          "name": "recordId"
+        }
+      ]
+    },
+    {
+      "type": "event",
+      "anonymous": false,
+      "name": "HashConfirmed",
+      "inputs": [
+        {
+          "type": "bytes32",
+          "name": "recordId",
+          "indexed": true
+        },
+        {
+          "type": "bytes32",
+          "name": "dataHash",
+          "indexed": false
+        },
+        {
+          "type": "address",
+          "name": "writer",
+          "indexed": true
+        }
+      ]
+    },
+    {
+      "type": "event",
+      "anonymous": false,
+      "name": "WriterUpdated",
+      "inputs": [
+        {
+          "type": "address",
+          "name": "writer",
+          "indexed": true
+        },
+        {
+          "type": "bool",
+          "name": "allowed",
+          "indexed": false
+        }
+      ]
+    },
+    {
+      "type": "function",
+      "name": "confirmHash",
+      "constant": false,
+      "payable": false,
+      "inputs": [
+        {
+          "type": "bytes32",
+          "name": "recordId"
+        },
+        {
+          "type": "bytes32",
+          "name": "dataHash"
+        }
+      ],
+      "outputs": []
+    },
+    {
+      "type": "function",
+      "name": "getHash",
+      "constant": true,
+      "stateMutability": "view",
+      "payable": false,
+      "inputs": [
+        {
+          "type": "bytes32",
+          "name": "recordId"
+        }
+      ],
+      "outputs": [
+        {
+          "type": "bytes32",
+          "name": ""
+        }
+      ]
+    },
+    {
+      "type": "function",
+      "name": "owner",
+      "constant": true,
+      "stateMutability": "view",
+      "payable": false,
+      "inputs": [],
+      "outputs": [
+        {
+          "type": "address",
+          "name": ""
+        }
+      ]
+    },
+    {
+      "type": "function",
+      "name": "setWriter",
+      "constant": false,
+      "payable": false,
+      "inputs": [
+        {
+          "type": "address",
+          "name": "writer"
+        },
+        {
+          "type": "bool",
+          "name": "allowed"
+        }
+      ],
+      "outputs": []
+    },
+    {
+      "type": "function",
+      "name": "writers",
+      "constant": true,
+      "stateMutability": "view",
+      "payable": false,
+      "inputs": [
+        {
+          "type": "address",
+          "name": ""
+        }
+      ],
+      "outputs": [
+        {
+          "type": "bool",
+          "name": ""
+        }
+      ]
+    }
+  ]
+}
